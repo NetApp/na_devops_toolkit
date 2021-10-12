@@ -1,4 +1,4 @@
-cat << EOF > config.yaml
+cat << EOF > netapp-astra-toolkits-2.0/config.yaml
 headers:
   Authorization: Bearer $1
 uid: $2
