@@ -9,7 +9,7 @@ for key1 in backupInfo:
             while backupInfo[key1][key2][1] != "completed":
                 print("\n Waiting for the Backup to complete \n")
                 time.sleep(30)
-                backupInfo =  astraSDK.getBackups().main(sys.argv[0])
+                backupInfo =  astraSDK.getBackups().main(sys.argv[1])
             if backupInfo[key1][key2][1] == "completed":
                 print ("\n \n Backup Completed \n \n")
 
