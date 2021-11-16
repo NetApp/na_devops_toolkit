@@ -14,16 +14,16 @@ This script requires -a/--application, -c/--cluster and -b/--backup-name paramet
 Required/Allowed Arguments:
 \t-a, --application \t Name of the application whose backup is to be captured.
 \t-c, --cluster \t Name of the cluster the application belongs to.
-\t-s, --backup-name \t Name of the backup.
+\t-b, --backup-name \t Name of the backup.
 
 Examples:
-\t python3 createBackup.py -c cluster-a -a app-a -s backup-10
+\t python3 createBackup.py -c cluster-a -a app-a -b backup-10
 \t python3 createBackup.py --cluster cluster-1 --application app-1 --backup-name backup-1
 '''
 
 argumentList = sys.argv[1:]
-options = "habc"
-long_options = ["help", "application", "cluster", "backup-name"]
+options = "ha:c:b:"
+long_options = ["help", "application=", "cluster=", "backup-name="]
 
 try:
     arguments, values = getopt.getopt(argumentList, options, long_options)
@@ -34,6 +34,9 @@ except getopt.error:
     print(helpTextInfo)
     sys.exit(0)
 
+print(arguments)
+print(values)
+
 for arg, val in arguments:
     if arg in ("-h", "--help"):
         print(helpTextInfo)
@@ -42,7 +45,7 @@ for arg, val in arguments:
         application_name = val
     elif arg in ("-c", "--cluster"):
         cluster_name = val
-    elif arg in ("-s", "--backup-name"):
+    elif arg in ("-b", "--backup-name"):
         backup_name = val
 
 try:
@@ -70,3 +73,4 @@ except:
     print("\t2. The specified cluster is not managed by Astra Control")
     print("\t3. The specified application is not managed by Astra Control")
     print("\t4. The specified backup name is violating the naming convention")
+
