@@ -22,7 +22,7 @@ Examples:
 \t python3 createBackup.py --cluster cluster-1 --application app-1 --backup-name backup-1
 '''
 
-timeout = time.time() + 60*15   #Timeout for our example is 15 minutes, set accordingly
+timeout = time.time() + 60*15  #Timeout for our example is 15 minutes, set accordingly
 argumentList = sys.argv[1:]
 options = "ha:b:c:"
 long_options = ["help", "application=", "cluster=", "backup-name="]
@@ -57,23 +57,16 @@ except NameError:
     sys.exit(0)
 
 try:
-    appGet = astraSDK.getApps().main(cluster=cluster_name, namespace=application_name)
+    backupInfo = astraSDK.getBackups().main(appFilter=application_name)
 
-    for i in appGet:
-        if appGet[i][0] == application_name:
-            print(i)
-            appId = i
-			
-    backupInfo = astraSDK.getBackups().main(appFilter=appId)
-	
     for key1 in backupInfo:
         for key2 in backupInfo[key1]:
             if key2 == backup_name:
                 while backupInfo[key1][key2][1] != "completed":
-					if time.time() < timeout:
-						print("\n Waiting for the Backup to complete \n")
-						time.sleep(30)
-						backupInfo =  astraSDK.getBackups().main(appFilter=appId)
+                    if time.time() < timeout:
+                        print("\n Waiting for the Backup to complete \n")
+                        time.sleep(30)
+                        backupInfo =  astraSDK.getBackups().main(appFilter=application_name)
                 if backupInfo[key1][key2][1] == "completed":
                     print ("\n \n Backup Completed \n \n")
 except:
@@ -83,4 +76,5 @@ except:
     print("\t2. The specified cluster is not managed by Astra Control")
     print("\t3. The specified application is not managed by Astra Control")
     print("\t4. The specified backup name is violating the naming convention")
-	print("\t5. The specified backup failed or timed out")
+    print("\t5. The specified backup failed or timed out")
+
