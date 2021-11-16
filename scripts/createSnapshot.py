@@ -22,8 +22,8 @@ Examples:
 '''
 
 argumentList = sys.argv[1:]
-options = "hacs"
-long_options = ["help", "application", "cluster", "snapshot-name"]
+options = "ha:c:s:"
+long_options = ["help", "application=", "cluster=", "snapshot-name="]
 
 try:
     arguments, values = getopt.getopt(argumentList, options, long_options)
